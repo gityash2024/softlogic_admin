@@ -34,7 +34,7 @@ import {
 import type { UserRole } from '@/types/api';
 import { cn, initials } from '@/lib/utils';
 import { useAuthStore } from '@/lib/auth-store';
-import { runtimeBrandForOrganization } from '@/lib/branding';
+import { runtimeBrandForUser } from '@/lib/branding';
 import { canAccessAiModule } from '@/lib/ai-access';
 import { AI_NAVIGATION, aiGroup, aiTab } from '@/features/ai/components/ai-navigation';
 import { canManageMaintenance } from '@/lib/maintenance-access';
@@ -310,7 +310,7 @@ export function Sidebar({
   if (aiDisclosure.inAi !== inAi) setAiDisclosure({ inAi, expanded: inAi });
   const aiExpanded = aiDisclosure.expanded;
   const { user, tokens, clear } = useAuthStore();
-  const brand = runtimeBrandForOrganization(user?.primaryOrganization);
+  const brand = runtimeBrandForUser(user);
   const [confirmLogout, setConfirmLogout] = useState(false);
   const [loggingOut, setLoggingOut] = useState(false);
   const navItems = getNavItems(

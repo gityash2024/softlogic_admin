@@ -51,7 +51,7 @@ import {
 } from "@/components/ui/table";
 import { extractApiError } from "@/lib/api";
 import { useAuthStore } from "@/lib/auth-store";
-import { runtimeBrandForOrganization } from "@/lib/branding";
+import { runtimeBrandForUser } from "@/lib/branding";
 import {
   currentAdminEnvironment,
   downloadsApi,
@@ -1439,7 +1439,7 @@ function ToggleField({
 
 function BrandDownloadsPage() {
   const user = useAuthStore((state) => state.user);
-  const runtimeBrand = runtimeBrandForOrganization(user?.primaryOrganization);
+  const runtimeBrand = runtimeBrandForUser(user);
   const environment = currentAdminEnvironment();
   const releaseBrand: AppReleaseBrand = runtimeBrand.isWhiteLabel
     ? "ai_smart_board"

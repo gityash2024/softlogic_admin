@@ -1,7 +1,7 @@
 import { useLocation } from 'react-router-dom';
 import { CalendarDays, Menu, ShieldCheck } from 'lucide-react';
 import { useAuthStore } from '@/lib/auth-store';
-import { runtimeBrandForOrganization } from '@/lib/branding';
+import { runtimeBrandForUser } from '@/lib/branding';
 import { ROLE_LABEL } from '@/types/api';
 import { Button } from '@/components/ui/button';
 import { AiAlertsBell } from './AiAlertsBell';
@@ -106,7 +106,7 @@ interface TopbarProps {
 export function Topbar({ onMenuClick }: TopbarProps) {
   const location = useLocation();
   const { user } = useAuthStore();
-  const brand = runtimeBrandForOrganization(user?.primaryOrganization);
+  const brand = runtimeBrandForUser(user);
   const meta = PATH_TO_TITLE[location.pathname] ??
     (location.pathname.startsWith('/content/live-sessions/')
       ? {
@@ -136,7 +136,7 @@ export function Topbar({ onMenuClick }: TopbarProps) {
               subtitle: 'Activation keys, licence terms, and billing history',
             }
           : {
-    title: 'SoftLogic Console',
+              title: brand.isColladome ? 'Colladome AI Console' : 'SoftLogic Console',
             subtitle: `${brand.name} workspace operations`,
           });
   const displayMeta =

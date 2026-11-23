@@ -1,6 +1,6 @@
 import { cn } from '@/lib/utils';
 import { useAuthStore } from '@/lib/auth-store';
-import { runtimeBrandForOrganization } from '@/lib/branding';
+import { runtimeBrandForUser } from '@/lib/branding';
 import appIcon from '@/assets/brand/app-icon.png';
 import logoLight from '@/assets/brand/softlogic-logo.png';
 
@@ -16,9 +16,9 @@ export function Logo({
   withWordmark = true,
 }: LogoProps) {
   const user = useAuthStore((state) => state.user);
-  const brand = runtimeBrandForOrganization(user?.primaryOrganization);
+  const brand = runtimeBrandForUser(user);
 
-  if (brand.isWhiteLabel) {
+  if (brand.isWhiteLabel || brand.isColladome) {
     const mark = brand.logoUrl ? (
       <img
         src={brand.logoUrl}

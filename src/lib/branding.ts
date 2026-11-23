@@ -1,5 +1,6 @@
 import type { CSSProperties } from 'react';
-import type { OrganizationSummary } from '@/types/api';
+import type { OrganizationSummary, SafeUserContext } from '@/types/api';
+import colladomeMark from '@/assets/brand/colladome-mark.webp';
 
 const SOFTLOGIC_PRIMARY = '#1149B5';
 const SOFTLOGIC_NAVY = '#08357C';
@@ -7,6 +8,7 @@ const SOFTLOGIC_ACCENT = '#FF7A00';
 
 export interface RuntimeBrand {
   isWhiteLabel: boolean;
+  isColladome?: boolean;
   name: string;
   logoUrl: string | null;
   primaryColor: string;
@@ -78,6 +80,16 @@ export const runtimeBrandForOrganization = (
     accentColor,
   };
 };
+
+export function runtimeBrandForUser(
+  user?: Pick<SafeUserContext, 'email' | 'role' | 'primaryOrganization'> | null,
+): RuntimeBrand {
+  const organizationBrand = runtimeBrandForOrganization(user?.primaryOrganization);
+  if (user?.role !== 'SUPER_ADMIN' || user.email.trim().toLowerCase() !== 'shubham@colladome.ai') {
+    return organizationBrand;
+  }
+  return { ...organizationBrand, isColladome: true, name: 'Colladome AI', logoUrl: colladomeMark };
+}
 
 export const runtimeBrandStyle = (brand: RuntimeBrand): CSSProperties => ({
   '--brand-primary': brand.primaryColor,

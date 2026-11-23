@@ -29,6 +29,7 @@ import { FreePricingCard } from './tabs/AiTiersTab';
 import { aiApi } from '@/services/ai.api';
 import { extractApiError } from '@/lib/api';
 import { useAuthStore } from '@/lib/auth-store';
+import { runtimeBrandForUser } from '@/lib/branding';
 import type { AiModelPricingSummary, AiOverview } from '@/types/api';
 import { AiCreditsTab } from './tabs/AiCreditsTab';
 import { AiFreeHealthTab } from './tabs/AiFreeHealthTab';
@@ -90,6 +91,7 @@ export function AiPage() { return <AiUnsavedBoundary><AiPageContent /></AiUnsave
 function AiPageContent() {
   const queryClient = useQueryClient();
   const { tokens, user } = useAuthStore();
+  const aiName = runtimeBrandForUser(user).isColladome ? 'Colladome AI' : 'SoftLogic AI';
   const isSuperAdmin = user?.role === 'SUPER_ADMIN';
   const overviewQuery = useQuery({
     queryKey: ['ai-overview'],
@@ -463,7 +465,7 @@ function AiPageContent() {
             <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
               <div>
                 <h4 className="text-sm font-bold text-ink-900">Model Pricing</h4>
-                <p className="text-xs text-ink-500">USD rates converted to SoftLogic AI credits at $0.000001 per credit.</p>
+                <p className="text-xs text-ink-500">USD rates converted to {aiName} credits at $0.000001 per credit.</p>
               </div>
               {isSuperAdmin && (
                 <Button type="button" variant="outline" size="sm" disabled={pricingMutation.isPending} onClick={() => pricingMutation.mutate(pricingForm)}>
@@ -552,7 +554,7 @@ function AiPageContent() {
               <div className="mb-3">
                 <h4 className="text-sm font-bold text-ink-900">Master pool top-up</h4>
                 <p className="text-xs text-ink-500">
-                  Add credits to the central SoftLogic AI wallet.
+                  Add credits to the central {aiName} wallet.
                 </p>
               </div>
               <form onSubmit={submitTopUp} className="grid gap-3 sm:grid-cols-[1fr_auto]">

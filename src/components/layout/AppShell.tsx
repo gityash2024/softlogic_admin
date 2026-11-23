@@ -6,7 +6,7 @@ import { Sidebar } from './Sidebar';
 import { Topbar } from './Topbar';
 import { CommandPalette } from './CommandPalette';
 import { useAuthStore } from '@/lib/auth-store';
-import { runtimeBrandForOrganization, runtimeBrandStyle } from '@/lib/branding';
+import { runtimeBrandForUser, runtimeBrandStyle } from '@/lib/branding';
 
 function ImpersonationBanner() {
   const impersonation = useAuthStore((s) => s.impersonation);
@@ -46,7 +46,25 @@ export function AppShell() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const user = useAuthStore((state) => state.user);
-  const brand = runtimeBrandForOrganization(user?.primaryOrganization);
+  const brand = runtimeBrandForUser(user);
+
+  useEffect(() => {
+    if (!brand.isColladome) return;
+    const previousTitle = document.title;
+    const existingIcon = document.querySelector<HTMLLinkElement>('link[rel="icon"]');
+    const favicon = existingIcon ?? document.createElement('link');
+    const previousIcon = favicon.getAttribute('href');
+    document.title = 'Colladome AI Admin';
+    favicon.rel = 'icon';
+    if (brand.logoUrl) favicon.href = brand.logoUrl;
+    if (!existingIcon) document.head.appendChild(favicon);
+    return () => {
+      document.title = previousTitle;
+      if (!existingIcon) favicon.remove();
+      else if (previousIcon) favicon.setAttribute('href', previousIcon);
+      else favicon.removeAttribute('href');
+    };
+  }, [brand.isColladome, brand.logoUrl]);
 
   useEffect(() => {
     const scrollRoots = [document.documentElement, document.body, document.getElementById('root')]

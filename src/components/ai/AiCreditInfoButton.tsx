@@ -11,10 +11,12 @@ import {
 } from '@/components/ui/dialog';
 import { canAccessAiModule } from '@/lib/ai-access';
 import { useAuthStore } from '@/lib/auth-store';
+import { runtimeBrandForUser } from '@/lib/branding';
 
 export function AiCreditInfoButton() {
   const [open, setOpen] = useState(false);
   const { user } = useAuthStore();
+  const aiName = runtimeBrandForUser(user).isColladome ? 'Colladome AI' : 'SoftLogic AI';
 
   if (!canAccessAiModule(user)) return null;
 
@@ -35,7 +37,7 @@ export function AiCreditInfoButton() {
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent className="ai-workspace ai-dialog max-w-xl">
           <DialogHeader>
-            <DialogTitle>SoftLogic AI credit calculation</DialogTitle>
+            <DialogTitle>{aiName} credit calculation</DialogTitle>
             <DialogDescription>
               AI credits are internal prepaid units converted from estimated Google AI cost.
             </DialogDescription>
