@@ -27,6 +27,7 @@ import {
 } from 'lucide-react';
 
 import { useAuthStore } from '@/lib/auth-store';
+import { runtimeBrandForUser } from '@/lib/branding';
 import { usersApi } from '@/services/users.api';
 import { authApi, type AuthLoginSession } from '@/services/auth.api';
 import { extractApiError } from '@/lib/api';
@@ -123,6 +124,7 @@ export function SettingsPage() {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const { user, tokens, clear, updateUser } = useAuthStore();
+  const consoleName = runtimeBrandForUser(user).isColladome ? 'Colladome AI' : 'SoftLogic';
   const org = user?.primaryOrganization ?? null;
   const orgLicense = user?.license ?? null;
   const showOrgCard = !!org && user?.role !== 'SUPER_ADMIN';
@@ -243,7 +245,7 @@ export function SettingsPage() {
           <div>
             <h2 className="text-base font-bold text-ink-900">Personal profile</h2>
             <p className="text-xs text-ink-500">
-              How your name and locale appear across the SoftLogic web panel
+              How your name and locale appear across the {consoleName} web panel
             </p>
           </div>
         </div>
@@ -337,7 +339,7 @@ export function SettingsPage() {
           <div>
             <h2 className="text-base font-bold text-ink-900">Security</h2>
             <p className="text-xs text-ink-500">
-              Change the password you use to sign in to the SoftLogic web panel
+              Change the password you use to sign in to the {consoleName} web panel
             </p>
           </div>
         </div>
@@ -587,7 +589,7 @@ export function SettingsPage() {
             <div>
               <div className="flex flex-wrap items-center gap-2">
                 <h1 className="text-lg font-black tracking-tight text-white sm:text-xl">
-                  {user?.name || 'SoftLogic Administrator'}
+                  {user?.name || consoleName + ' Administrator'}
                 </h1>
                 <span className="rounded-full bg-white/20 px-2.5 py-0.5 text-[11px] font-bold text-white backdrop-blur-xs">
                   {user?.role ? ROLE_LABEL[user.role] : 'Administrator'}
@@ -765,7 +767,7 @@ export function SettingsPage() {
       <ConfirmationDialog
         open={confirmLogout}
         onOpenChange={setConfirmLogout}
-        title="Sign out of SoftLogic web panel?"
+        title={`Sign out of ${consoleName} web panel?`}
         description="Your local session will be cleared on this device. You can sign back in with your account credentials."
         confirmLabel="Sign out"
         tone="warning"
