@@ -23,7 +23,10 @@ export function Logo({
       <img
         src={brand.logoUrl}
         alt={brand.name}
-        className="block h-9 w-9 rounded-xl object-contain"
+        className={cn(
+          'block h-9 w-9 rounded-xl object-contain',
+          brand.isColladome && 'shrink-0 bg-white p-1.5',
+        )}
       />
     ) : (
       <span
